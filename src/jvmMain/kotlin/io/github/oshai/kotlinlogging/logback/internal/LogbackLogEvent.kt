@@ -24,7 +24,7 @@ internal class LogbackLogEvent(
 
   private val creationTime = System.currentTimeMillis()
   private val creationThreadName = Thread.currentThread().name
-  private val mdcSnapshot: Map<String, String> by lazy { MDC.getCopyOfContextMap() ?: emptyMap() }
+  @Volatile private var mdcSnapshot: Map<String, String>? = null
   private val markers = mutableListOf<Marker>()
   private val keyValuePairs = mutableListOf<KeyValuePair>()
 
@@ -66,10 +66,11 @@ internal class LogbackLogEvent(
   override fun getKeyValuePairs(): List<KeyValuePair> = keyValuePairs
 
   override fun prepareForDeferredProcessing() {
-    mdcSnapshot
+    getMDCPropertyMap()
   }
 
-  override fun getMDCPropertyMap(): Map<String, String> = mdcSnapshot
+  override fun getMDCPropertyMap(): Map<String, String> =
+    mdcSnapshot ?: (MDC.getCopyOfContextMap() ?: emptyMap()).also { mdcSnapshot = it }
 
   @Deprecated("Deprecated in ILoggingEvent")
   override fun getMdc(): Map<String, String> = mdcPropertyMap
