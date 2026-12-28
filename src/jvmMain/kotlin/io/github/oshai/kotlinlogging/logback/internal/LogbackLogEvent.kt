@@ -23,6 +23,8 @@ internal class LogbackLogEvent(
 ) : ILoggingEvent {
 
   private val creationTime = System.currentTimeMillis()
+  private val creationThreadName = Thread.currentThread().name
+  @Volatile private var mdcSnapshot: Map<String, String>? = null
   private val markers = mutableListOf<Marker>()
   private val keyValuePairs = mutableListOf<KeyValuePair>()
 
@@ -34,7 +36,7 @@ internal class LogbackLogEvent(
     keyValuePairs.add(kvp)
   }
 
-  override fun getThreadName(): String = Thread.currentThread().name
+  override fun getThreadName(): String = creationThreadName
 
   override fun getLevel(): Level = level.toLogbackLevel()
 
@@ -63,9 +65,12 @@ internal class LogbackLogEvent(
 
   override fun getKeyValuePairs(): List<KeyValuePair> = keyValuePairs
 
-  override fun prepareForDeferredProcessing() {}
+  override fun prepareForDeferredProcessing() {
+    getMDCPropertyMap()
+  }
 
-  override fun getMDCPropertyMap(): Map<String, String> = MDC.getCopyOfContextMap() ?: emptyMap()
+  override fun getMDCPropertyMap(): Map<String, String> =
+    mdcSnapshot ?: (MDC.getCopyOfContextMap() ?: emptyMap()).also { mdcSnapshot = it }
 
   @Deprecated("Deprecated in ILoggingEvent")
   override fun getMdc(): Map<String, String> = mdcPropertyMap
