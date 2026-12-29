@@ -72,4 +72,13 @@ class JulLoggerWrapperTest {
     assertEquals("WARN  warnLogger  - simple jul warn message", lines[2])
     assertEquals("ERROR errorLogger  - simple jul error message", lines[3])
   }
+
+  @Test
+  fun offLevelIsNeverLogged() {
+    logger.at(io.github.oshai.kotlinlogging.Level.OFF) { message = "off jul message" }
+    appenderWithWriter.writer.flush()
+    val output = appenderWithWriter.writer.toString()
+    assertFalse(output.contains("off jul message"), output)
+    assertFalse(logger.isLoggingEnabledFor(io.github.oshai.kotlinlogging.Level.OFF))
+  }
 }
