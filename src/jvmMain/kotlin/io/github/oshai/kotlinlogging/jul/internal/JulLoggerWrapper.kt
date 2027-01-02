@@ -29,7 +29,8 @@ internal class JulLoggerWrapper(override val underlyingLogger: Logger) :
     level: io.github.oshai.kotlinlogging.Level,
     marker: Marker?,
   ): Boolean {
-    return underlyingLogger.isLoggable(level.toJULLevel())
+    // JUL treats OFF as the highest level, so isLoggable() is true for it
+    return level != OFF && underlyingLogger.isLoggable(level.toJULLevel())
   }
 
   private fun io.github.oshai.kotlinlogging.Level.toJULLevel(): Level {

@@ -157,6 +157,13 @@ class LogbackLoggerWrapperTest {
     )
   }
 
+  @Test
+  fun offLevelIsNeverLogged() {
+    logger.at(io.github.oshai.kotlinlogging.Level.OFF) { message = "off message" }
+    assertEquals("", logOutputStream.toByteArray().toString(Charsets.UTF_8))
+    assertFalse(logger.isLoggingEnabledFor(io.github.oshai.kotlinlogging.Level.OFF))
+  }
+
   @ParameterizedTest(name = "{0} simple lambda")
   @EnumSource(LogLevel::class)
   fun simpleLambda(levelValue: LogLevel) {

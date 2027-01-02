@@ -36,6 +36,7 @@ internal class LogbackLoggerWrapper(override val underlyingLogger: Logger) :
     }
   }
 
+  // Logback treats OFF as the highest level, so isEnabledFor() is always true for it
   override fun isLoggingEnabledFor(level: Level, marker: Marker?) =
-    underlyingLogger.isEnabledFor(marker?.toLogback(), level.toLogbackLevel())
+    level != Level.OFF && underlyingLogger.isEnabledFor(marker?.toLogback(), level.toLogbackLevel())
 }
