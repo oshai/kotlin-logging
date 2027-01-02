@@ -17,7 +17,7 @@ plugins {
 }
 
 group = "io.github.oshai"
-version = "8.0.8"
+version = "8.0.9"
 
 repositories {
     google()

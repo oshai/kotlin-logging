@@ -5,10 +5,10 @@
 ## What This Recipe Automates
 
 1. **Gradle & Maven dependencies** (`build.gradle.kts`, `build.gradle`, `gradle/libs.versions.toml`, and `pom.xml`):
-   - `io.github.microutils:kotlin-logging-jvm` -> `io.github.oshai:kotlin-logging-jvm:8.0.7`
-   - `io.github.microutils:kotlin-logging` -> `io.github.oshai:kotlin-logging:8.0.7`
-   - `io.github.microutils:kotlin-logging-js` -> `io.github.oshai:kotlin-logging-js:8.0.7`
-   - `io.github.microutils:kotlin-logging-linuxx64` -> `io.github.oshai:kotlin-logging-linuxx64:8.0.7`
+   - `io.github.microutils:kotlin-logging-jvm` -> `io.github.oshai:kotlin-logging-jvm:8.0.8`
+   - `io.github.microutils:kotlin-logging` -> `io.github.oshai:kotlin-logging:8.0.8`
+   - `io.github.microutils:kotlin-logging-js` -> `io.github.oshai:kotlin-logging-js:8.0.8`
+   - `io.github.microutils:kotlin-logging-linuxx64` -> `io.github.oshai:kotlin-logging-linuxx64:8.0.8`
 2. **Kotlin & Java package imports and qualified references**:
    - Rewrites `import mu.*` (`KotlinLogging`, `KLogger`, `withLoggingContext`, `Marker`, `KMarkerFactory`, `KotlinLoggingConfiguration`, `KLogging`, `NamedKLogging`, `KLoggable`, etc.) and qualified `mu.*` usages to `io.github.oshai.kotlinlogging.*`.
 
@@ -120,7 +120,7 @@ If your project does not already bring in SLF4J via Logback, Log4j2, or Spring B
 
 ```kotlin
 dependencies {
-    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.8")
     implementation("org.slf4j:slf4j-api:2.0.20")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.20") // or ch.qos.logback:logback-classic
 }

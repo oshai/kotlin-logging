@@ -9,25 +9,25 @@ recipeList:
       oldArtifactId: kotlin-logging-jvm
       newGroupId: io.github.oshai
       newArtifactId: kotlin-logging-jvm
-      newVersion: 8.0.7
+      newVersion: 8.0.8
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.github.microutils
       oldArtifactId: kotlin-logging
       newGroupId: io.github.oshai
       newArtifactId: kotlin-logging
-      newVersion: 8.0.7
+      newVersion: 8.0.8
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.github.microutils
       oldArtifactId: kotlin-logging-js
       newGroupId: io.github.oshai
       newArtifactId: kotlin-logging-js
-      newVersion: 8.0.7
+      newVersion: 8.0.8
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.github.microutils
       oldArtifactId: kotlin-logging-linuxx64
       newGroupId: io.github.oshai
       newArtifactId: kotlin-logging-linuxx64
-      newVersion: 8.0.7
+      newVersion: 8.0.8
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: mu.KotlinLogging
       newFullyQualifiedTypeName: io.github.oshai.kotlinlogging.KotlinLogging

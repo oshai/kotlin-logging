@@ -70,14 +70,14 @@ In short, if you just want to log statements to stdout, add `org.slf4j:slf4j-sim
 ### Gradle (Kotlin DSL)
 ```kotlin
 dependencies {
-    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.8")
 }
 ```
 
 ### Gradle Version Catalog (`gradle/libs.versions.toml`)
 ```toml
 [versions]
-kotlin-logging = "8.0.7"
+kotlin-logging = "8.0.8"
 
 [libraries]
 kotlin-logging-jvm = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlin-logging" }
@@ -90,7 +90,7 @@ kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kot
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.oshai:kotlin-logging:8.0.7")
+            implementation("io.github.oshai:kotlin-logging:8.0.8")
         }
     }
 }
@@ -98,7 +98,7 @@ kotlin {
 
 ### Gradle (Groovy)
 ```groovy
-implementation 'io.github.oshai:kotlin-logging-jvm:8.0.7'
+implementation 'io.github.oshai:kotlin-logging-jvm:8.0.8'
 ```
 
 ### Maven
@@ -106,7 +106,7 @@ implementation 'io.github.oshai:kotlin-logging-jvm:8.0.7'
 <dependency>
   <groupId>io.github.oshai</groupId>
   <artifactId>kotlin-logging-jvm</artifactId>
-  <version>8.0.7</version>
+  <version>8.0.8</version>
 </dependency>
 ```
 
@@ -116,7 +116,7 @@ Alternatively, download the JAR from [GitHub Releases](https://github.com/oshai/
 
 ## Kotlin Multiplatform
 
-`kotlin-logging` provides full production Kotlin Multiplatform support across 20+ targets from a single `commonMain` dependency (`io.github.oshai:kotlin-logging:8.0.7`):
+`kotlin-logging` provides full production Kotlin Multiplatform support across 20+ targets from a single `commonMain` dependency (`io.github.oshai:kotlin-logging:8.0.8`):
 
 - **JVM** — SLF4J (default), direct Logback (`-Dkotlin-logging-to-logback=true`), `java.util.logging` (`-Dkotlin-logging-to-jul=true`), or stdout direct logging (`-Dkotlin-logging-to-direct=true`).
 - **Android** (`kotlin-logging-android`) — SLF4J (default) or native `android.util.Log` (`-Dkotlin-logging-to-android-native=true`).

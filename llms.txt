@@ -9,13 +9,13 @@
 - **Explicit SLF4J runtime on JVM**: `kotlin-logging-jvm` declares `org.slf4j:slf4j-api` as `compileOnly` so applications can choose SLF4J `2.x` or `1.7.x`. Always add an SLF4J backend (such as `ch.qos.logback:logback-classic` or `org.slf4j:slf4j-simple:2.0.20`) in JVM applications.
 - **Avoid deprecated APIs**: Declare a file-level `private val logger = KotlinLogging.logger {}` instead of inheriting from deprecated `KLogging()` / `KLoggable`, and do not pass the deprecated `restorePrevious` parameter to `withLoggingContextAsync`.
 
-## Dependencies (`8.0.7`)
+## Dependencies (`8.0.8`)
 
 ### Gradle (Kotlin DSL — JVM)
 
 ```kotlin
 dependencies {
-    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.8")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.20") // or ch.qos.logback:logback-classic
 }
 ```
@@ -26,7 +26,7 @@ dependencies {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.oshai:kotlin-logging:8.0.7")
+            implementation("io.github.oshai:kotlin-logging:8.0.8")
         }
     }
 }
@@ -36,7 +36,7 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("io.github.oshai:kotlin-logging-android:8.0.7")
+    implementation("io.github.oshai:kotlin-logging-android:8.0.8")
 }
 ```
 
@@ -46,7 +46,7 @@ Set `System.setProperty("kotlin-logging-to-android-native", "true")` once before
 
 ```kotlin
 dependencies {
-    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.8")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.10.2")
 }
 ```
